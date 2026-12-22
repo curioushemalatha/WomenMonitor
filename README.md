@@ -22,7 +22,7 @@ flowchart LR
 2. The script checks 18 outlets using Google News searches, plus direct RSS feeds where configured.
 3. A keyword pattern keeps relevant stories.
 4. Stories with a URL or headline already stored are skipped.
-5. The dashboard keeps items first collected in the last 30 days. `history.csv` is a permanent log.
+
 
 ## Tech
 Python 3.12 (standard library only), GitHub Actions, GitHub Pages, HTML.
@@ -48,3 +48,4 @@ python monitor.py
 - Filter by publication date
 - Group similar stories
 - Add topic tags, possibly using AI classification
+Only stories published within the last 30 days are kept.
