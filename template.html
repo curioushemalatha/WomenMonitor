@@ -36,6 +36,24 @@ a:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:3
 p.sum{margin:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .empty{padding:60px 0;color:var(--mute)}
 @media(max-width:760px){.lead.pic{grid-template-columns:1fr}.bar{position:static}}
+/* lively theme */
+header.wrap{max-width:1080px;margin:20px auto;padding:36px 32px;border:0;border-radius:24px;color:#fff;
+ background:linear-gradient(120deg,#5b21b6,#a21caf 55%,#be185d)}
+header .sub{color:#fff}
+@media(max-width:1120px){header.wrap{margin:12px}}
+.bar{border:0}
+input,select,button{border-radius:999px;padding:9px 16px}
+button:hover{border-color:var(--accent)}
+.card{--tone:#7c3aed;border:0;border-top:5px solid var(--tone);border-radius:18px;box-shadow:0 6px 20px #3b1d6e17;transition:transform .2s,box-shadow .2s}
+.card:nth-child(4n+2){--tone:#db2777}
+.card:nth-child(4n+3){--tone:#0d9488}
+.card:nth-child(4n+4){--tone:#d97706}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #3b1d6e33}
+.card .src{align-self:flex-start;background:var(--tone);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+.body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lead{background:var(--card);border-radius:24px;padding:24px;border:0;box-shadow:0 8px 28px #3b1d6e1f}
+h2{display:inline-block;border-bottom:4px solid #db2777;padding-bottom:4px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style></head><body>
 <header class="wrap"><h1>Women’s rights and gender issues in India</h1>
 <p class="sub">English-language coverage from Indian media outlets. Updated __UPDATED__.</p></header>
