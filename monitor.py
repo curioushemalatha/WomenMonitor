@@ -187,7 +187,7 @@ def main():
     print(f"Added {added} new items")
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     store = sorted([i for i in store if i["first_seen"] >= cutoff], key=lambda i: i["first_seen"], reverse=True)
-      enrich(store)
+    enrich(store)
     DATA.write_text(json.dumps(store, ensure_ascii=False))
     page = Path("template.html").read_text().replace("__DATA__", json.dumps(store, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__UPDATED__", dt.datetime.now().strftime("%d %b %Y, %H:%M"))
