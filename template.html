@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women’s Rights &amp; Gender Issues: India Daily Monitor</title>
-<style>
+article img{display:block;width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-top:8px}
+ <style>
 :root{--bg:#faf7fb;--ink:#241a2e;--mute:#6d6277;--line:#e2d9e8;--card:#fff;--accent:#6b2fa0;--chip:#efe6f6}
 @media(prefers-color-scheme:dark){:root{--bg:#17111d;--ink:#f1eaf6;--mute:#a99bb6;--line:#3a2e45;--card:#211829;--accent:#c79bf2;--chip:#33263f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
@@ -41,13 +42,14 @@ function render(){
  mk(document.getElementById("days"),[1,7,30],"days",v=>v===1?"Today":"Last "+v+" days");
  const cut=new Date(Date.now()-state.days*864e5-864e5).toISOString().slice(0,10);
  const q=state.q.toLowerCase();
- const rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>cut&&(!q||(d.title+d.gist).toLowerCase().includes(q)));
+ const rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>cut&&(!q||(d.title+(d.summary||d.gist)).toLowerCase().includes(q)));
  const out=document.getElementById("out");
  if(!rows.length){out.innerHTML='<div class="empty">No matches. Widen the date range or clear the search.</div>';return}
  let html="",last="";
  rows.forEach(d=>{if(d.first_seen!==last){last=d.first_seen;html+="<h2>"+new Date(last).toDateString()+"</h2>"}
-  html+='<article><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.title)+'</a>'+(d.gist?'<p>'+esc(d.gist)+'</p>':'')+
-  '<div class="meta"><span class="chip">'+esc(d.outlet)+'</span></div></article>'});
+    html+='<article><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.title)+'</a>'+
+  (d.image?'<img src="'+esc(d.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'')+
+  '<p>'+esc(d.summary||d.gist)+'</p><div class="meta"><span class="chip">'+esc(d.outlet)+'</span></div></article>'});
  out.innerHTML=html}
 document.getElementById("q").oninput=e=>{state.q=e.target.value;render()};
 render();
