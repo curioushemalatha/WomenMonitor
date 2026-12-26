@@ -4,7 +4,7 @@ from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from pathlib import Path
-
+from html.parser import HTMLParser
 KEEP_DAYS = 30
 SEARCH_TERMS = ["women's rights", "gender issues", "gender equality", "violence against women", "feminism", "dowry",
                 "domestic violence", "workplace harassment", "maternal health", "women's safety"]
@@ -91,7 +91,34 @@ def indian_media():
         print(f"  {name}: {len(got)}")
         out += got
     return out
+class Meta(HTMLParser):
+    """Collects a page's <meta> tags."""
+    def __init__(self):
+        super().__init__()
+        self.tags = {}
 
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        key = a.get("property") or a.get("name")
+        if tag == "meta" and key and a.get("content"):
+            self.tags.setdefault(key, a["content"])
+
+def enrich(items, limit=60):
+    todo = [i for i in items if "image" not in i and i.get("tries", 0) < 3][:limit]
+    for i in todo:
+        i["tries"] = i.get("tries", 0) + 1
+        try:
+            url = i["url"]
+            if "news.google.com" in url:
+                from googlenewsdecoder import gnewsdecoder
+                url = gnewsdecoder(url)["decoded_url"]
+            page = Meta()
+            page.feed(get(url).decode("utf-8", "ignore"))
+            img = page.tags.get("og:image")
+            i["summary"] = clean(page.tags.get("og:description") or page.tags.get("description"))
+            i["image"] = urllib.parse.urljoin(url, img) if img else ""
+        except Exception as ex:
+            print(f"  no preview for {i['outlet']}: {ex}")
 def append_history(items):
     cols = ["date_collected", "outlet", "title", "gist", "url", "published"]
     known = set()
@@ -160,6 +187,7 @@ def main():
     print(f"Added {added} new items")
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     store = sorted([i for i in store if i["first_seen"] >= cutoff], key=lambda i: i["first_seen"], reverse=True)
+      enrich(store)
     DATA.write_text(json.dumps(store, ensure_ascii=False))
     page = Path("template.html").read_text().replace("__DATA__", json.dumps(store, ensure_ascii=False).replace("</", "<\\/"))
     page = page.replace("__UPDATED__", dt.datetime.now().strftime("%d %b %Y, %H:%M"))
