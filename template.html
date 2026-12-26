@@ -67,6 +67,9 @@ h2{display:inline-block;border-bottom:4px solid #db2777;padding-bottom:4px}
 <main class="wrap" id="out"></main>
 <script>
 const DATA=__DATA__;
+ const ist=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+DATA.forEach(d=>d.first_seen=ist(d.published));
+DATA.sort((a,b)=>new Date(b.published)-new Date(a.published));
 const state={src:"All",days:7,q:""};
 const $=id=>document.getElementById(id);
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -87,7 +90,7 @@ function render(){
  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===state.days));
  const cut=new Date(Date.now()-state.days*864e5-864e5).toISOString().slice(0,10);
  const q=state.q.toLowerCase();
- let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
+ let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>=cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
  if(!rows.length){$("out").innerHTML='<p class="empty">No matching stories. Try a longer date range or clear the search.</p>';return}
  let html="";
  const top=rows.find(d=>d.image&&d.first_seen===rows[0].first_seen)||rows[0];
