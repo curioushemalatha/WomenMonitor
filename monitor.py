@@ -163,7 +163,7 @@ def send_digest(items):
             text.append(f"- {i['title']}\n  {i['url']}\n  {i['gist']}")
     if link:
         body.append(f"<p><a href='{link}'>Open the full dashboard</a></p>"); text.append(f"\nDashboard: {link}")
-    today = dt.date.today().strftime("%d %b %Y")
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y, %H:%M IST")
     msg = EmailMessage()
     msg["Subject"] = f"Women's rights and gender issues in India: {len(items)} new stories ({today})"
     msg["From"], msg["To"] = user, to
