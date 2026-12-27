@@ -73,7 +73,7 @@ def fetch(url, outlet, gnews=False):
             gist = f"Reported by {outlet}."
         else:
             gist = clean(desc)
-               item = dict(source="Indian media", outlet=outlet, title=clean(title, 160), url=link,
+        item = dict(source="Indian media", outlet=outlet, title=clean(title, 160), url=link,
                     gist=gist, published=e.findtext("pubDate") or "")
         pic = e.find("{http://search.yahoo.com/mrss/}content")
         if pic is None:
