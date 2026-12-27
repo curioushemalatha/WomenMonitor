@@ -198,7 +198,7 @@ def main():
     enrich(store)
     DATA.write_text(json.dumps(store, ensure_ascii=False))
     page = Path("template.html").read_text().replace("__DATA__", json.dumps(store, ensure_ascii=False).replace("</", "<\\/"))
-    page = page.replace("__UPDATED__", dt.datetime.now().strftime("%d %b %Y, %H:%M"))
+       page = page.replace("__UPDATED__", dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%d %b %Y, %H:%M IST"))
     Path("docs/index.html").write_text(page)
     print(f"History: +{append_history(previous + new_items)} rows in {HISTORY}")
     try:
