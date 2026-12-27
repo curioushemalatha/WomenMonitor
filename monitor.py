@@ -73,8 +73,14 @@ def fetch(url, outlet, gnews=False):
             gist = f"Reported by {outlet}."
         else:
             gist = clean(desc)
-        out.append(dict(source="Indian media", outlet=outlet, title=clean(title, 160), url=link,
-                        gist=gist, published=e.findtext("pubDate") or ""))
+               item = dict(source="Indian media", outlet=outlet, title=clean(title, 160), url=link,
+                    gist=gist, published=e.findtext("pubDate") or "")
+        pic = e.find("{http://search.yahoo.com/mrss/}content")
+        if pic is None:
+            pic = e.find("enclosure")
+        if pic is not None and pic.get("url"):
+            item["image"] = pic.get("url")
+        out.append(item)
     return out
 
 def indian_media():
