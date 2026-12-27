@@ -48,8 +48,11 @@ def clean(t, n=240):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 def relevant(i):
-    return bool(TOPIC.search(f"{i['title']} {i['gist']}"))
-
+    gist = i["gist"]
+    if gist.startswith("Reported by "):  # placeholder, not article text
+        gist = ""
+    return bool(TOPIC.search(f"{i['title']} {gist}"))
+  
 def recent(i):
     """True only if the story was PUBLISHED within the last KEEP_DAYS days."""
     raw = (i.get("published") or "").strip()
