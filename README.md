@@ -46,7 +46,6 @@ python monitor.py
 - Summaries are limited. Google News items only name the publisher.
 
 ## Next steps
-- Filter by publication date
 - Group similar stories
 - Add topic tags, possibly using AI classification
 Only stories published within the last 30 days are kept.
