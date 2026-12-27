@@ -102,7 +102,7 @@ $("src").innerHTML=["All",...new Set(DATA.map(d=>d.outlet).sort())].map(o=>'<opt
 
 function render(){
  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===state.days));
- const cut=new Date(Date.now()-state.days*864e5-864e5).toISOString().slice(0,10);
+  const cut=ist(Date.now()-(state.days-1)*864e5); // calendar days in IST
  const q=state.q.toLowerCase();
  let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>=cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
  if(!rows.length){$("out").innerHTML='<p class="empty">No matching stories. Try a longer date range or clear the search.</p>';return}
