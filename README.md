@@ -25,7 +25,7 @@ flowchart LR
 
 
 ## Tech
-Python 3.12 (standard library only), GitHub Actions, GitHub Pages, HTML.
+Python 3.12 (plus `googlenewsdecoder` and `selectolax`), GitHub Actions, GitHub Pages, HTML.
 
 ## Reliability
 If one feed or search fails, the error is logged and the run continues with the others.
@@ -35,6 +35,7 @@ The script can send new stories by Gmail. It needs `EMAIL_USER` and `EMAIL_APP_P
 
 ## Run locally
 ```bash
+pip install googlenewsdecoder==0.2.1 selectolax==0.4.13
 python monitor.py
 ```
 
