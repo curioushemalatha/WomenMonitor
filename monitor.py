@@ -28,14 +28,13 @@ OUTLETS = {
     "Deccan Herald": (None, "deccanherald.com"),
     "The Telegraph": (None, "telegraphindia.com"),
     "Mint": (None, "livemint.com"),
-    "The Print": ("https://theprint.in/feed/", "theprint.in"),
-    "The Wire": ("https://thewire.in/feed", "thewire.in"),
-    "Scroll": ("https://feeds.feedburner.com/ScrollinArticles.rss", "scroll.in"),
-    "Firstpost": ("https://www.firstpost.com/rss/india.xml", "firstpost.com"),
-    "The News Minute": ("https://www.thenewsminute.com/rss.xml", "thenewsminute.com"),
-    "The Quint": ("https://www.thequint.com/rss", "thequint.com"),
-    "Feminism in India": ("https://feminisminindia.com/feed/", "feminisminindia.com"),
-    "Women's Web": ("https://www.womensweb.in/feed/", "womensweb.in"),
+        "The Print": (None, "theprint.in"),
+    "The Wire": (None, "thewire.in"),
+    "Firstpost": (None, "firstpost.com"),
+    "The News Minute": (None, "thenewsminute.com"),
+    "The Quint": (None, "thequint.com"),
+    "Feminism in India": (None, "feminisminindia.com"),
+        "Women's Web": (None, "womensweb.in"),
 }
 
 def get(url):
@@ -107,7 +106,7 @@ class Meta(HTMLParser):
             self.tags.setdefault(key, a["content"])
 
 def enrich(items, limit=60):
-    todo = [i for i in items if "image" not in i and i.get("tries", 0) < 3][:limit]
+    todo = [i for i in items if "image" not in i and i.get("tries", 0) < 4][:limit]
     for i in todo:
         i["tries"] = i.get("tries", 0) + 1
         try:
