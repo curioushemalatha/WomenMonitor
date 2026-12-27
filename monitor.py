@@ -106,7 +106,7 @@ class Meta(HTMLParser):
             self.tags.setdefault(key, a["content"])
 
 def enrich(items, limit=60):
-    todo = [i for i in items if "image" not in i and i.get("tries", 0) < 4][:limit]
+    todo = [i for i in items if "image" not in i and i.get("tries", 0) < 3][:limit]
     for i in todo:
         i["tries"] = i.get("tries", 0) + 1
         try:
