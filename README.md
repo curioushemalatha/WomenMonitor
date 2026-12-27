@@ -44,7 +44,7 @@ python monitor.py
 - Google News can return older articles, so "first collected" is not the same as "published".
 - Similar stories from different outlets with different headlines appear separately.
 - Summaries are limited. Google News items only name the publisher.
-
+- Some publishers block automated page requests, so their stories may show only a headline.
 ## Next steps
 - Group similar stories
 - Add topic tags, possibly using AI classification
