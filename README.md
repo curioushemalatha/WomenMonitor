@@ -30,9 +30,6 @@ Python 3.12 (plus `googlenewsdecoder` and `selectolax`), GitHub Actions, GitHub 
 ## Reliability
 If one feed or search fails, the error is logged and the run continues with the others.
 
-## Optional email digest
-The script can send new stories by Gmail. It needs `EMAIL_USER` and `EMAIL_APP_PASSWORD` (and optionally `EMAIL_TO`) passed to the workflow step from repository secrets.
-
 ## Run locally
 ```bash
 pip install googlenewsdecoder==0.2.1 selectolax==0.4.13
