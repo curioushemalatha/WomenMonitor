@@ -41,6 +41,10 @@ a:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:3
 .card h3{font:600 19px/1.25 Newsreader,Georgia,serif;margin:4px 0 8px}
 .src{color:var(--accent);font-weight:600;font-size:13px}
 p.sum{margin:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item{display:flex;flex-direction:column}
+.item .card{flex:1}
+.also{font-size:13px;color:var(--mute);padding:6px 4px}
+.also a{color:var(--accent);font-weight:600}
 .empty{padding:60px 0;color:var(--mute)}
 @media(max-width:760px){.lead.pic{grid-template-columns:1fr}.bar{position:static}}
 /* lively theme */
@@ -52,9 +56,9 @@ header .sub{color:#fff}
 input,select,button{border-radius:999px;padding:9px 16px}
 button:hover{border-color:var(--accent)}
 .card{--tone:#7c3aed;border:0;border-top:5px solid var(--tone);border-radius:18px;box-shadow:0 6px 20px #3b1d6e17;transition:transform .2s,box-shadow .2s}
-.card:nth-child(4n+2){--tone:#db2777}
-.card:nth-child(4n+3){--tone:#0d9488}
-.card:nth-child(4n+4){--tone:#d97706}
+.item:nth-child(4n+2) .card{--tone:#db2777}
+.item:nth-child(4n+3) .card{--tone:#0d9488}
+.item:nth-child(4n+4) .card{--tone:#d97706}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #3b1d6e33}
 .card .src{align-self:flex-start;background:var(--tone);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
 .body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -72,7 +76,7 @@ h2{display:inline-block;border-bottom:4px solid #db2777;padding-bottom:4px}
 .top3 .more a{color:var(--accent);font-weight:600}
  </style></head><body>
 <header class="wrap"><h1>Women’s rights and gender issues in India</h1>
-<p class="sub">English-language coverage from Indian media outlets. Updated 28 Dec 2026, 09:35 IST.</p></header>
+<p class="sub">English-language coverage from Indian media outlets. Updated 28 Dec 2026, 09:40 IST.</p></header>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Search stories" aria-label="Search stories">
 <select id="src" aria-label="Outlet"></select>
@@ -92,7 +96,7 @@ const safe=u=>/^https?:/i.test(u)?esc(u):"#";
 const img=d=>d.image?'<img src="'+safe(d.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'a\').classList.remove(\'pic\');this.remove()">':"";
 const link=(d,cls)=>'<a class="'+cls+'" href="'+safe(d.url)+'" target="_blank" rel="noopener">';
 const words=d=>'<span class="src">'+esc(d.outlet)+'</span><h3>'+esc(d.title)+'</h3>'+(text(d)?'<p class="sum">'+esc(text(d))+'</p>':"");
-const card=d=>link(d,"card")+img(d)+'<div class="body">'+words(d)+'</div></a>';
+const card=d=>'<div class="item">'+link(d,"card")+img(d)+'<div class="body">'+words(d)+'</div></a>'+also(d)+'</div>';
 const day=s=>new Date(s+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
 
 $("src").innerHTML=["All",...new Set(DATA.map(d=>d.outlet).sort())].map(o=>'<option value="'+esc(o)+'">'+(o==="All"?"All outlets":esc(o))+'</option>').join("");
@@ -100,15 +104,28 @@ $("src").innerHTML=["All",...new Set(DATA.map(d=>d.outlet).sort())].map(o=>'<opt
  const b=document.createElement("button");b.textContent=label;b.dataset.v=v;
  b.onclick=()=>{state.days=v;render()};$("days").append(b," ")});
 
+// Groups headlines about the same story: 2+ shared uncommon words
+function cluster(list){
+ const skip=new Set("about after against from have over says said that their this with will woman women india indian case police court news dowry death violence harassment feminism feminist gender equality rights husband wife family".split(" "));
+ const key=t=>new Set((t.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!skip.has(w)));
+ const groups=[];
+ list.forEach(d=>{const w=key(d.title);
+  const g=groups.find(g=>{const n=[...w].filter(x=>g.w.has(x)).length;return n>=2&&n/Math.min(w.size,g.w.size)>=0.3});
+  if(g)g.items.push(d);else groups.push({w,items:[d]})});
+ return groups.map(g=>{const lead=g.items.find(d=>d.image)||g.items[0];
+  return{...lead,also:[...new Map(g.items.filter(d=>d.outlet!==lead.outlet).map(d=>[d.outlet,d])).values()]}});
+}
+const also=d=>d.also&&d.also.length?'<div class="also">Also in: '+d.also.map(x=>'<a href="'+safe(x.url)+'" target="_blank" rel="noopener">'+esc(x.outlet)+'</a>').join(" · ")+'</div>':"";
 function render(){
  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===state.days));
   const cut=ist(Date.now()-(state.days-1)*864e5); // calendar days in IST
  const q=state.q.toLowerCase();
  let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&d.first_seen>=cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
+ rows=cluster(rows);
  if(!rows.length){$("out").innerHTML='<p class="empty">No matching stories. Try a longer date range or clear the search.</p>';return}
  let html="";
  const top=rows.find(d=>d.image&&d.first_seen===rows[0].first_seen)||rows[0];
- html+=link(top,top.image?"lead pic":"lead")+img(top)+'<div>'+words(top)+'</div></a>';
+ html+=link(top,top.image?"lead pic":"lead")+img(top)+'<div>'+words(top)+'</div></a>'+also(top);
  const groups={};
  rows.filter(d=>d!==top).forEach(d=>(groups[d.first_seen]=groups[d.first_seen]||[]).push(d));
  for(const k in groups)html+='<h2>'+day(k)+'</h2><div class="grid">'+groups[k].map(card).join("")+'</div>';
