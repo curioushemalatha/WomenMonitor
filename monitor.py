@@ -46,6 +46,23 @@ OUTLETS = {
         "Women's Web": (None, "womensweb.in"),
 }
 
+# organisations, not news media: everything found is kept
+ORGS = {
+    "Org: National Commission for Women": (None, "ncw.gov.in"),
+    "Org: CWDS": (None, "cwds.ac.in"),
+    "Org: Jagori": (None, "jagori.org"),
+    "Org: Centre for Social Research": (None, "csrindia.org"),
+    "Org: UN Women India": (None, "india.unwomen.org"),
+    "Org: GMMP": (None, "whomakesthenews.org"),
+    "Org: SEWA": (None, "sewa.org"),
+    "Org: ISST": (None, "isstindia.org"),
+    "Org: Azad Foundation": (None, "azadfoundation.com"),
+    "Org: Mann Deshi Foundation": (None, "manndeshifoundation.org"),
+    "Org: Red Dot Foundation": (None, "reddotfoundation.in"),
+    "Org: Breakthrough": (None, "inbreakthrough.org"),
+}
+OUTLETS.update(ORGS)
+
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
         return r.read()
@@ -63,7 +80,7 @@ def junk(i):
     t = i["title"]
     return bool(re.search(rf"-\s+(India Today|News18)\s+{LANGS}$", t)) or len(t.split()) < 4
 
-SPECIALIST = {"Feminism in India", "Women's Web"}  # everything they publish is on topic
+SPECIALIST = {"Feminism in India", "Women's Web", *ORGS}  # everything they publish is on topic
 
 def relevant(i):
     if junk(i):
