@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 KEEP_DAYS = 30
+ORG_KEEP_DAYS = 180  # organisations publish less often
 SEARCH_TERMS = ["women's rights", "gender issues", "gender equality", "violence against women", "feminism", "dowry",
                 "domestic violence", "workplace harassment", "maternal health", "women's safety",
                 "maternity leave", "women's quota"]
@@ -104,7 +105,8 @@ def recent(i):
             when = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
         return False                               # no readable date: leave it out
-    return when.date() >= dt.date.today() - dt.timedelta(days=KEEP_DAYS)
+    days = ORG_KEEP_DAYS if i.get("outlet", "").startswith("Org: ") else KEEP_DAYS
+    return when.date() >= dt.date.today() - dt.timedelta(days=days)
 
 def fetch(url, outlet, gnews=False):
     out = []
@@ -206,7 +208,7 @@ def main():
             store.append(i); seen_url.add(i["url"]); seen_title.add(key); added += 1; new_items.append(i)
     print(f"Added {added} new items")
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
-    store = sorted([i for i in store if i["first_seen"] >= cutoff], key=lambda i: i["first_seen"], reverse=True)
+    store = sorted([i for i in store if i["first_seen"] >= cutoff or (i["outlet"].startswith("Org: ") and recent(i))], key=lambda i: i["first_seen"], reverse=True)
     enrich(store)
     for i in store:
         words = f"{i['title']} {i.get('summary') or i.get('gist', '')}".replace("\u2019", "'")
