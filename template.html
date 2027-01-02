@@ -80,7 +80,10 @@ h2{display:inline-block;border-bottom:4px solid #db2777;padding-bottom:4px}
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Search stories" aria-label="Search stories">
 <select id="src" aria-label="Outlet"></select>
-<label><input type="checkbox" id="work"> Economic Independence &amp; Workplace only</label>
+<select id="topic" aria-label="Topic">
+<option value="">Women’s Rights &amp; Gender Issues (all)</option>
+<option value="work">&nbsp;&nbsp;↳ Workplace Issues</option>
+</select>
 <span id="days"></span>
 </div></div>
 <main class="wrap" id="out"></main>
@@ -121,7 +124,7 @@ function render(){
  document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===state.days));
   const cut=ist(Date.now()-(state.days-1)*864e5); // calendar days in IST
  const q=state.q.toLowerCase();
- let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&(!document.getElementById('work').checked||d.topic)&&d.first_seen>=cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
+ let rows=DATA.filter(d=>(state.src==="All"||d.outlet===state.src)&&(!document.getElementById('topic').value||d.topic)&&d.first_seen>=cut&&(!q||(d.title+" "+text(d)).toLowerCase().includes(q)));
  rows=cluster(rows);
  if(!rows.length){$("out").innerHTML='<p class="empty">No matching stories. Try a longer date range or clear the search.</p>';return}
  let html="";
@@ -133,7 +136,7 @@ function render(){
  $("out").innerHTML=html}
 $("q").oninput=e=>{state.q=e.target.value;render()};
 $("src").onchange=e=>{state.src=e.target.value;render()};
-$("work").onchange=()=>render();
+$("topic").onchange=()=>render();
 render();
  (function(){
  const DAY=864e5,TEN=4.5*36e5; // 10:00 IST is 04:30 UTC
