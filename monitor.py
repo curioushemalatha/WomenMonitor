@@ -143,6 +143,9 @@ def indian_media():
             except Exception as ex:
                 print(f"  {name} ({'search' if g else 'feed'}) failed: {ex}")
         found = len(got)
+        if name in ORGS:  # show why organisation posts may be dropped
+            for i in got[:3]:
+                print(f"    sample: date={i['published']!r} title={i['title']!r}")
         got = [i for i in got if relevant(i) and recent(i)]
         print(f"  {name}: {len(got)} kept of {found} found")
         out += got
