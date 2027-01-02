@@ -61,6 +61,8 @@ ORGS = {
     "Org: Red Dot Foundation": (None, "reddotfoundation.in"),
     "Org: Breakthrough": (None, "inbreakthrough.org"),
 }
+# also try each site's own feed (usual WordPress address); a wrong one is logged and skipped
+ORGS = {name: (feed or f"https://{domain}/feed/", domain) for name, (feed, domain) in ORGS.items()}
 OUTLETS.update(ORGS)
 
 def get(url):
